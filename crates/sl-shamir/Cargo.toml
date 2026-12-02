@@ -1,0 +1,21 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sl-shamir"
+version = "1.1.1-pre.1"
+edition = "2021"
+license-file = "../../LICENSE"
+license = "LicenseRef-Silence-Laboratories"
+rust-version = "1.88"
+repository = "https://github.com/silence-laboratories/sl-crypto"
+description = "Shamir Secret Sharing"
+
+[dependencies]
+rand = { workspace = true }
+zeroize = { workspace = true, features = ["derive", "zeroize_derive"], optional = true }
+
+[dev-dependencies]
+rand = { workspace = true, features = ["std", "std_rng"] }
+
+[features]
+default = ["zeroize"]
+zeroize = ["dep:zeroize"]

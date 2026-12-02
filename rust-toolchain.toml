@@ -1,0 +1,4 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[toolchain]
+channel = "1.88"
+components = ["clippy", "rustfmt", "rust-src", "rust-analyzer"]

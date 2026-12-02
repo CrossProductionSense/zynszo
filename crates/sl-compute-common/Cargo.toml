@@ -1,0 +1,22 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sl-compute-common"
+version = "2.0.0-pre.1"
+edition = "2021"
+license-file = "../../LICENSE"
+license = "LicenseRef-Silence-Laboratories"
+rust-version = "1.88"
+repository = "https://github.com/silence-laboratories/sl-crypto"
+description = "Utilities for secure compute"
+
+[dependencies]
+aead = { workspace = true }
+chacha20 = { workspace = true }
+crypto-bigint = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+serde = { workspace = true, features = ["derive", "alloc"], optional = true }
+
+[features]
+default = ["serde"]
+serde = ["dep:serde"]

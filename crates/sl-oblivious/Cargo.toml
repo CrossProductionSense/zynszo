@@ -1,0 +1,34 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sl-oblivious"
+version = "1.2.0-pre.1"
+license-file = "../../LICENSE"
+license = "LicenseRef-Silence-Laboratories"
+edition = "2021"
+rust-version = "1.88"
+repository = "https://github.com/silence-laboratories/sl-crypto"
+description = "OT protocols"
+
+[dependencies]
+bytemuck = { workspace = true, features = [ "derive", "min_const_generics", "extern_crate_alloc" ] }
+elliptic-curve = { workspace = true }
+k256 = { workspace = true, features = [ "arithmetic" ]}
+sl-transcript = { workspace = true }
+rand = { workspace = true }
+rand_core = { workspace = true }
+serde = { workspace = true, optional = true }
+serde_arrays = { workspace = true, optional = true }
+zeroize = { workspace = true, features = ["derive"] }
+
+[dev-dependencies]
+rand = { workspace = true, features = ["std", "std_rng"] }
+p256 = { workspace = true, features = ["arithmetic"] }
+
+[features]
+default = ["merlin"]
+merlin = ["sl-transcript/merlin"]
+shake128 = ["sl-transcript/shake128"]
+serde = [ "dep:serde", "serde_arrays", "serde/derive", "k256/serde" ]
+
+[package.metadata.xtask.feature-matrix]
+require_one_of = [["merlin", "shake128"]]

@@ -1,0 +1,36 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sl-paillier"
+license-file = "../../LICENSE"
+license = "LicenseRef-Silence-Laboratories"
+version = "1.2.0"
+edition = "2021"
+rust-version = "1.88"
+repository = "https://github.com/silence-laboratories/sl-crypto"
+description = "Paillier encryption"
+
+# Not a member of the sl-crypto workspace (see the root Cargo.toml), so
+# dependency versions are listed here rather than inherited.
+[workspace]
+
+[dependencies]
+crypto-bigint = { version = "0.6.1", default-features = false, features = ["alloc", "rand_core"] }
+crypto-primes = { version = "0.6", default-features = false }
+rand_core = { version = "0.6", default-features = false }
+serde = { version = "1.0.218", default-features = false, features = ["derive"], optional = true }
+
+[dev-dependencies]
+ciborium = { version = "0.2.2", default-features = false }
+criterion = { version = "0.5", default-features = false }
+lazy_static = { version = "1.4", default-features = false }
+quickcheck = "1"
+rand = { version = "0.8.5", default-features = false, features = ["std", "std_rng"] }
+serde_json = { version = "1.0", default-features = false }
+
+[[bench]]
+name = "sl-paillier"
+harness = false
+
+[features]
+default = []
+serde = ["dep:serde", "crypto-bigint/serde"]
